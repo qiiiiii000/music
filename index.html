@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星音乐 - 在线播放器</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- 全屏背景 -->
+  <div id="wallpaper" class="wallpaper"></div>
+  <div class="wallpaper-mask"></div>
+
+  <!-- 整体包裹 -->
+  <div class="wrapper">
+
+    <!-- 顶部导航 -->
+    <nav class="topbar">
+      <div class="brand">🎶 星音乐</div>
+      <div class="student-tag">学号：24215220102 &nbsp;|&nbsp; 姓名：陈梓淇</div>
+    </nav>
+
+    <!-- 中间主区 -->
+    <section class="stage">
+
+      <!-- 封面转盘区 -->
+      <div class="turntable-zone">
+        <div class="arm-wrap">
+          <div id="arm" class="arm arm-off"></div>
+        </div>
+        <div class="plate-wrap">
+          <div id="plate" class="plate">
+            <div class="plate-ring"></div>
+            <div class="plate-center">
+              <img id="cover-img" class="cover-img" src="img/record0.jpg" alt="封面图" />
+            </div>
+          </div>
+        </div>
+        <div class="track-meta">
+          <div id="track-name" class="track-name">起风了</div>
+          <div id="track-singer" class="track-singer">买辣椒也用券</div>
+        </div>
+      </div>
+
+      <!-- 右侧面板 -->
+      <div class="panel">
+        <!-- 标签页头部 -->
+        <div class="panel-tabs">
+          <button class="ptab ptab-on" data-panel="songs">歌曲列表</button>
+          <button class="ptab" data-panel="videos">MV视频</button>
+        </div>
+        <!-- 歌曲列表 -->
+        <div id="songs-panel" class="panel-body show">
+          <ul id="track-list" class="track-list"></ul>
+        </div>
+        <!-- MV列表 -->
+        <div id="videos-panel" class="panel-body">
+          <div id="video-grid" class="video-grid"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 底部播放器 -->
+    <footer class="playbar">
+      <!-- 时间+进度 -->
+      <div class="seek-row">
+        <span id="cur-time" class="stamp">00:00</span>
+        <div class="seek-track" id="seek-track">
+          <div id="seek-loaded" class="seek-loaded"></div>
+          <div id="seek-played" class="seek-played"></div>
+          <div id="seek-dot" class="seek-dot"></div>
+        </div>
+        <span id="dur-time" class="stamp">00:00</span>
+      </div>
+
+      <!-- 控制栏 -->
+      <div class="ctrl-row">
+        <div class="ctrl-group-left">
+          <button id="btn-order" class="icon-btn" title="顺序播放">
+            <img src="img/mode1.png" alt="播放顺序" />
+          </button>
+          <button id="btn-back" class="icon-btn" title="上一首">
+            <img src="img/上一首.png" alt="上一首" />
+          </button>
+          <button id="btn-toggle" class="icon-btn main-btn" title="播放">
+            <img id="toggle-icon" src="img/继续播放.png" alt="播放" />
+          </button>
+          <button id="btn-forward" class="icon-btn" title="下一首">
+            <img src="img/下一首.png" alt="下一首" />
+          </button>
+          <button id="btn-queue" class="icon-btn" title="播放队列">
+            <img src="img/列表.png" alt="列表" />
+          </button>
+        </div>
+        <div class="ctrl-group-right">
+          <button id="btn-mute" class="icon-btn" title="静音">
+            <img id="mute-icon" src="img/音量.png" alt="音量" />
+          </button>
+          <div class="vol-track-wrap">
+            <div class="vol-track" id="vol-track">
+              <div id="vol-fill" class="vol-fill"></div>
+              <div id="vol-dot" class="vol-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /wrapper -->
+
+  <!-- MV弹窗 -->
+  <div id="video-popup" class="video-popup closed">
+    <div class="popup-inner">
+      <div class="popup-title-bar">
+        <span id="popup-label">MV</span>
+        <button id="popup-close" class="popup-close-btn">&#10005;</button>
+      </div>
+      <video id="popup-video" class="popup-video" controls></video>
+    </div>
+  </div>
+
+  <!-- 移动端播放队列抽屉 -->
+  <div id="queue-drawer" class="queue-drawer closed">
+    <div class="drawer-head">
+      <span>播放队列</span>
+      <button id="drawer-close" class="drawer-close-btn">&#10005;</button>
+    </div>
+    <ul id="queue-list" class="queue-list"></ul>
+  </div>
+  <div id="drawer-shade" class="drawer-shade closed"></div>
+
+  <!-- 音频元素 -->
+  <audio id="player" preload="auto"></audio>
+
+  <script src="js/player.js"></script>
+</body>
+</html>
